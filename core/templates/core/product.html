@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SULASHOP | {{ product.name|default:"Product Details" }}</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .brand-red { background-color: #D32F2F; }
+        .brand-red-hover { background-color: #C62828; }
+        .text-red-600 { color: #E53935; } 
+    </style>
+</head>
+<body class="bg-gray-50 min-h-screen">
+
+    <header class="bg-white text-gray-800 border-b border-gray-100 shadow-md sticky top-0 z-20">
+        <div class="container mx-auto px-4 lg:px-6 flex justify-between items-center h-16">
+            <div class="flex items-center space-x-6">
+                <button class="text-2xl text-gray-600 lg:hidden focus:outline-none hover:text-red-600 transition">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+                </button>
+                <a href="{% url 'home' %}" class="text-2xl font-extrabold uppercase tracking-widest text-gray-900">
+                    E-SHOPPING
+                </a>
+            </div>
+            <nav class="hidden lg:flex space-x-8 text-sm font-semibold tracking-wider">
+                <a href="#" class="text-gray-600 hover:text-red-600 transition duration-150">MEN</a>
+                <a href="#" class="text-gray-600 hover:text-red-600 transition duration-150">WOMEN</a>
+                <a href="#" class="text-gray-600 hover:text-red-600 transition duration-150">KIDS</a>
+                <a href="#" class="text-red-600 font-extrabold transition duration-150">FLASH SALES</a>
+            </nav>
+            <div class="flex items-center space-x-4">
+                <a href="{% url 'checkout' %}" title="Cart" class="text-gray-700 hover:text-red-600 transition duration-150">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"></path></svg>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main class="container mx-auto px-4 lg:px-6 py-12">
+        
+        <div class="max-w-6xl mx-auto bg-white p-8 rounded-lg shadow-xl">
+            <div class="flex flex-col lg:flex-row gap-10">
+
+                <div class="lg:w-1/2">
+                    <div class="relative w-full aspect-[4/5] bg-gray-100 rounded-lg overflow-hidden">
+                        <img src="https://placehold.co/800x1000/E5E7EB/374151?text={{ product.id }}" 
+                             alt="{{ product.name|default:'Product Image' }}" 
+                             class="w-full h-full object-cover">
+                    </div>
+                </div>
+
+                <div class="lg:w-1/2 pt-4 lg:pt-0">
+                    <h1 class="text-4xl font-extrabold text-gray-900 mb-2">{{ product.name|default:"Premium Item" }}</h1>
+                    <p class="text-2xl font-semibold text-gray-500 mb-6">Product ID: {{ product.id }}</p>
+                    
+                    <div class="flex items-baseline mb-8 border-b pb-4">
+                        <span class="text-5xl font-extrabold text-red-600">${{ product.price|default:'0.00'|floatformat:2 }}</span>
+                        <span class="text-xl text-gray-400 line-through ml-4">$999.00</span>
+                    </div>
+
+                    <div class="mb-8">
+                        <h3 class="text-xl font-bold text-gray-800 mb-3">Description</h3>
+                        <p class="text-gray-600 leading-relaxed">
+                            {{ product.description|default:"This is a placeholder description for the item. It is a high-quality product designed for comfort and style, meeting all modern fashion standards." }}
+                        </p>
+                    </div>
+
+                    <div class="mb-8">
+                        <h3 class="text-xl font-bold text-gray-800 mb-3">Size:</h3>
+                        <div class="flex space-x-3">
+                            <button class="border border-gray-300 w-12 h-10 text-sm font-medium hover:border-red-600 transition">S</button>
+                            <button class="border border-gray-900 w-12 h-10 text-sm font-medium bg-gray-900 text-white">M</button>
+                            <button class="border border-gray-300 w-12 h-10 text-sm font-medium hover:border-red-600 transition">L</button>
+                            <button class="border border-gray-300 w-12 h-10 text-sm font-medium hover:border-red-600 transition">XL</button>
+                        </div>
+                    </div>
+
+                    <div class="space-y-4">
+                        <a href="/checkout/" class="block text-center w-full py-4 text-xl brand-red text-white font-bold rounded-lg shadow-lg hover:bg-red-700 transition duration-300">
+                            GO TO CHECKOUT
+                        </a>
+                        <button type="button" class="w-full py-4 text-xl border-2 border-gray-300 text-gray-800 font-bold rounded-lg hover:bg-gray-100 transition duration-300">
+                            ADD TO WISHLIST
+                        </button>
+                    </div>
+                    
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+</body>
+</html>

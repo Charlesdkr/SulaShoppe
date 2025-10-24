@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Women's Collection | SULASHOP</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .brand-red { background-color: #D32F2F; }
+        .text-red-600 { color: #E53935; } 
+    </style>
+</head>
+<body class="bg-gray-50 min-h-screen">
+
+    <header class="bg-white text-gray-800 border-b border-gray-100 shadow-md sticky top-0 z-20">
+        <div class="container mx-auto px-4 lg:px-6 flex justify-between items-center h-16">
+            
+            <div class="flex items-center space-x-6">
+                <button class="text-2xl text-gray-600 lg:hidden focus:outline-none hover:text-red-600 transition">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+                </button>
+                <a href="{% url 'home' %}" class="text-2xl font-extrabold uppercase tracking-widest text-gray-900">
+                    E-SHOPPING
+                </a>
+            </div>
+
+            <nav class="hidden lg:flex space-x-8 text-sm font-semibold tracking-wider">
+                <a href="{% url 'men_category' %}" class="text-gray-600 hover:text-red-600 transition duration-150">MEN</a>
+                
+                <a href="{% url 'women_category' %}" class="text-red-600 font-extrabold transition duration-150 border-b-2 border-red-600 pb-1">WOMEN</a>
+                
+                <a href="{% url 'home' %}" class="text-gray-600 hover:text-red-600 transition duration-150">KIDS</a>
+                <a href="#" class="text-gray-600 hover:text-red-600 transition duration-150">FLASH SALES</a>
+            </nav>
+
+            <div class="flex items-center space-x-4">
+                <form method="GET" action="{% url 'search' %}" class="relative hidden sm:block">
+                    <input type="text" name="q" placeholder="Search products..." class="w-48 pl-4 pr-10 py-2 border border-gray-300 rounded-full text-sm text-gray-700 focus:outline-none focus:border-red-600 transition">
+                    <button type="submit" class="absolute right-0 top-1/2 -translate-y-1/2 mr-2 text-gray-500 hover:text-red-600">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+                    </button>
+                </form>
+                
+                <a href="{% url 'checkout' %}" title="Cart" class="text-gray-700 hover:text-red-600 transition duration-150">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"></path></svg>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main class="container mx-auto px-4 lg:px-6 py-12">
+        <h2 class="text-4xl font-extrabold text-gray-900 mb-8 tracking-tight border-b pb-4">Women's Collection</h2>
+
+        <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-6">
+            
+            {% for product in products %}
+            <a href="{% url 'product_detail' product_id=product.id %}" class="block bg-white rounded-xl shadow-lg hover:shadow-2xl transition duration-300 overflow-hidden group">
+                <div class="relative overflow-hidden">
+                    <img src="{{ product.image|default:'https://placehold.co/400x500/F3F4F6/374151?text=SULASHOP' }}" 
+                         alt="{{ product.name|default:'Product Name' }}" 
+                         class="w-full h-48 object-cover transition duration-500 transform group-hover:scale-105">
+                    {% if product.is_sale %}
+                    <span class="absolute top-2 left-2 bg-red-600 text-white text-xs font-bold px-3 py-1 rounded-full">SALE</span>
+                    {% endif %}
+                </div>
+                <div class="p-4">
+                    <h3 class="text-base font-semibold text-gray-800 truncate mb-1">{{ product.name|default:'Product Name' }}</h3>
+                    <div class="flex items-center space-x-2">
+                        <p class="text-lg font-bold text-gray-900">
+                            ${{ product.price|floatformat:2 }}
+                        </p>
+                        {% if product.original_price %}
+                        <p class="text-sm text-gray-500 line-through">
+                            ${{ product.original_price|floatformat:2 }}
+                        </p>
+                        {% endif %}
+                    </div>
+                </div>
+            </a>
+            {% empty %}
+            {% for i in "123456" %}
+            <div class="bg-white rounded-xl shadow-lg overflow-hidden">
+                <div class="w-full aspect-[4/5] bg-gray-100 flex items-center justify-center h-48">
+                    <span class="text-xl text-gray-400">WOMEN'S ITEM</span>
+                </div>
+                <div class="p-4">
+                    <h3 class="text-base font-semibold text-gray-800 mb-1">Item Placeholder {{ i }}</h3>
+                    <p class="text-lg font-bold text-gray-900">$49.99</p>
+                </div>
+            </div>
+            {% endfor %}
+            {% endfor %}
+        </div>
+    </main>
+    
+    <footer class="bg-gray-800 text-white mt-12">
+        <div class="container mx-auto px-4 lg:px-6 py-8 text-center text-sm">
+            &copy; 2024 E-Shopping Wireframe. All rights reserved.
+        </div>
+    </footer>
+
+</body>
+</html>

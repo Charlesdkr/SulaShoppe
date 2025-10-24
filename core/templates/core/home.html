@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SULASHOP | Home</title>
+    <!-- Using Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        /* Define a custom red for a consistent brand look */
+        .brand-red { background-color: #D32F2F; }
+        .brand-red-hover { background-color: #C62828; }
+        .text-red-600 { color: #E53935; } 
+    </style>
+</head>
+<body class="bg-gray-50 min-h-screen">
+
+    <!-- Header (Clean, Aesthetic Look) -->
+    <header class="bg-white text-gray-800 border-b border-gray-100 shadow-md sticky top-0 z-20">
+        <div class="container mx-auto px-4 lg:px-6 flex justify-between items-center h-16">
+            
+            <!-- Left Group: Menu Icon & Logo (Active/Home link) -->
+            <div class="flex items-center space-x-6">
+                <button class="text-2xl text-gray-600 lg:hidden focus:outline-none hover:text-red-600 transition">
+                    <!-- Menu Icon -->
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+                </button>
+                <a href="{% url 'home' %}" class="text-2xl font-extrabold uppercase tracking-widest **text-red-600**">
+                    E-SHOPPING
+                </a>
+            </div>
+
+            <!-- Center Group: Navigation Links -->
+            <nav class="hidden lg:flex space-x-8 text-sm font-semibold tracking-wider">
+                <!-- MEN link is functional -->
+                <a href="{% url 'men_category' %}" class="text-gray-600 hover:text-red-600 transition duration-150">MEN</a>
+                <!-- WOMEN link is now functional -->
+                <a href="{% url 'women_category' %}" class="text-gray-600 hover:text-red-600 transition duration-150">WOMEN</a>
+                <!-- KIDS link (Placeholder) -->
+                <a href="{% url 'home' %}" class="text-gray-600 hover:text-red-600 transition duration-150">KIDS</a>
+                <!-- FLASH SALES set to normal style on Home page -->
+                <a href="#" class="text-gray-600 hover:text-red-600 transition duration-150">FLASH SALES</a>
+            </nav>
+
+            <!-- Right Group: Search, Cart, Wishlist -->
+            <div class="flex items-center space-x-4">
+                <!-- Search Bar -->
+                <form method="GET" action="{% url 'search' %}" class="relative hidden sm:block">
+                    <input type="text" name="q" placeholder="Search products..." class="w-48 pl-4 pr-10 py-2 border border-gray-300 rounded-full text-sm text-gray-700 focus:outline-none focus:border-red-600 transition">
+                    <button type="submit" class="absolute right-0 top-1/2 -translate-y-1/2 mr-2 text-gray-500 hover:text-red-600">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+                    </button>
+                </form>
+                <!-- Cart Icon -->
+                <a href="{% url 'checkout' %}" title="Cart" class="text-gray-700 hover:text-red-600 transition duration-150">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"></path></svg>
+                </a>
+                <!-- Heart Icon -->
+                <a href="#" title="Wishlist" class="text-gray-700 hover:text-red-600 transition duration-150">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-.318-.318a4.5 4.5 0 00-6.364 0z"></path></svg>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main class="container mx-auto px-4 lg:px-6 py-10">
+        
+        <h2 class="text-3xl font-extrabold text-gray-900 mb-8 tracking-wide">NEW ITEMS</h2>
+
+        <!-- Product Grid (Full Grid with Links) -->
+        <section class="mb-12">
+            <!-- The grid now supports 2 columns on small screens and 3 on large screens -->
+            <div class="grid grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
+                {% for product in products %}
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden group hover:shadow-2xl transition duration-300 transform hover:-translate-y-0.5">
+                    
+                    <!-- Product Image and Link -->
+                    <a href="{% url 'product_detail' product_id=product.id %}" class="block">
+                        <div class="relative w-full aspect-[4/5] bg-gray-100 overflow-hidden">
+                            <img src="{{ product.image|default:'https://placehold.co/400x500/F3F4F6/374151?text=SULASHOP' }}" 
+                                 alt="{{ product.name|default:'Product Name' }}" 
+                                 class="w-full h-full object-cover transform transition duration-500 group-hover:scale-105">
+                            
+                            <!-- SALE Tag -->
+                            {% if product.is_sale %}
+                                <span class="absolute top-3 left-3 bg-red-600 text-white text-xs font-bold px-3 py-1 rounded-full shadow-md">SALE</span>
+                            {% endif %}
+                        </div>
+                    </a>
+
+                    <div class="p-4 text-center">
+                        <a href="{% url 'product_detail' product_id=product.id %}" class="block">
+                            <!-- ✅ PRODUCT NAME IS HERE -->
+                            <h4 class="text-lg md:text-xl font-bold text-gray-800 truncate leading-snug hover:text-red-600 transition mt-1">
+                                {{ product.name|default:'Product Name' }}
+                            </h4>
+                        </a>
+                        <p class="text-xl md:text-2xl font-extrabold text-red-600 mt-2">
+                            ${{ product.price|default:'0.00'|floatformat:2 }}
+                            {% if product.original_price %}
+                                <span class="text-sm text-gray-400 line-through ml-2">${{ product.original_price|floatformat:2 }}</span>
+                            {% endif %}
+                        </p>
+                        <!-- Quick Add Button -->
+                        <button class="mt-4 w-full py-2 brand-red text-white font-semibold rounded-lg hover:bg-red-700 transition duration-200">
+                            QUICK ADD
+                        </button>
+                    </div>
+                </div>
+                {% empty %}
+                <!-- Aesthetic Placeholders -->
+                {% for i in "123456" %}
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden transform transition duration-300 hover:shadow-2xl hover:-translate-y-0.5">
+                    <div class="relative w-full aspect-[4/5] bg-gray-100 flex items-center justify-center">
+                        <span class="text-4xl text-gray-400 opacity-50">IMAGE</span>
+                    </div>
+                    <div class="p-4 text-center">
+                        <!-- Placeholder Name updated for consistency -->
+                        <h4 class="text-xl font-bold text-gray-800 mt-1">PRODUCT ITEM {{ i }}</h4> 
+                        <p class="text-2xl font-extrabold text-red-600 mt-2">$99.99</p>
+                        <button class="mt-4 w-full py-2 bg-gray-800 text-white font-semibold rounded-lg hover:bg-red-600 transition">
+                            QUICK ADD
+                        </button>
+                    </div>
+                </div>
+                {% endfor %}
+                {% endfor %}
+            </div>
+        </section>
+
+        <!-- Pagination Arrows (Sleek Styling) -->
+        <div class="flex justify-center space-x-6 mb-16">
+            <!-- Left Arrow (Prev) -->
+            <button class="w-12 h-12 border-2 border-gray-300 text-gray-700 rounded-full flex items-center justify-center hover:border-red-600 hover:text-red-600 transition duration-200">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7"></path></svg>
+            </button>
+            <!-- Right Arrow (Next) -->
+            <button class="w-12 h-12 border-2 border-gray-300 text-gray-700 rounded-full flex items-center justify-center hover:border-red-600 hover:text-red-600 transition duration-200">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"></path></svg>
+            </button>
+        </div>
+
+        <!-- Promo Deals Banner (High Aesthetic Value) -->
+        <h2 class="text-2xl font-bold text-gray-800 mb-6 tracking-wide uppercase">PROMO DEALS</h2>
+        <div class="w-full h-64 md:h-80 bg-gray-900 rounded-xl shadow-2xl overflow-hidden relative">
+            <img src="https://placehold.co/1200x400/1F2937/F9FAFB?text=SHOP+THE+SALE+NOW" 
+                 alt="Promo Banner" 
+                 class="w-full h-full object-cover opacity-70">
+            
+            <div class="absolute inset-0 flex flex-col items-center justify-center text-center p-4">
+                <h3 class="text-4xl md:text-6xl font-extrabold text-white mb-4 drop-shadow-lg tracking-tight">
+                    UP TO 50% OFF
+                </h3>
+                <a href="#" class="px-8 py-3 bg-red-600 text-white text-lg font-bold rounded-full shadow-xl 
+                                   hover:bg-red-700 transition duration-300 transform hover:scale-105">
+                    SHOP FLASH SALES
+                </a>
+            </div>
+        </div>
+
+    </main>
+
+</body>
+</html>
